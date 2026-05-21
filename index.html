@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Forgive Me ❤️</title>
 
 <script src="https://cdn.tailwindcss.com"></script>
@@ -96,7 +96,6 @@ transform 1s ease;
 
 perspective:1200px;
 overflow-y:auto;
--webkit-overflow-scrolling: touch; /* mobile smooth scroll */
 }
 
 .screen.active{
@@ -653,208 +652,497 @@ opacity:0.1;
 }
 
 }
-/* custom scroll for mobile */
-.screen::-webkit-scrollbar {
-  width: 4px;
-}
-.screen::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.05);
-}
-.screen::-webkit-scrollbar-thumb {
-  background: #c44569;
-  border-radius: 10px;
-}
+
 </style>
 </head>
 
 <body>
 
 <!-- BACKGROUND VIDEO -->
-<video autoplay muted loop playsinline class="bg-video">
+
+<video autoplay muted loop class="bg-video">
 <source src="https://cdn.coverr.co/videos/coverr-young-couple-hugging-on-the-beach-1571560523888?download=1080p" type="video/mp4">
 </video>
 
 <div class="overlay"></div>
 
-<!-- MUSIC (autoplay attempt + fallback for mobile) -->
-<audio id="bgMusic" autoplay loop>
+<!-- MUSIC -->
+
+<audio autoplay loop>
 <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=sad-lofi-110242.mp3" type="audio/mp3">
 </audio>
 
 <!-- SCREEN 1 -->
+
 <section class="screen active" id="s1">
+
 <div class="glass">
-<h1 class="title">Hey You ❤️</h1>
-<p class="text typing">I made something special for you...<br>Please read everything till the end 🥺</p>
-<button class="btn" onclick="nextPage('s1','s2')">Open 💌</button>
+
+<h1 class="title">
+Hey You ❤️
+</h1>
+
+<p class="text typing">
+I made something special for you...
+Please read everything till the end 🥺
+</p>
+
+<button class="btn" onclick="nextPage('s1','s2')">
+Open 💌
+</button>
+
 </div>
+
 </section>
 
 <!-- SCREEN 2 -->
+
 <section class="screen" id="s2">
+
 <div class="glass">
-<h1 class="title">Enter Password 🔐</h1>
-<p class="text">Only someone special knows this password ❤️</p>
+
+<h1 class="title">
+Enter Password 🔐
+</h1>
+
+<p class="text">
+Only someone special knows this password ❤️
+</p>
+
 <input type="password" id="pass" placeholder="Enter Password">
-<button class="btn" onclick="checkPass()">Unlock ❤️</button>
-<p id="wrong" class="mt-5 text-red-300 hidden">Wrong Password 🥺</p>
+
+<button class="btn" onclick="checkPass()">
+Unlock ❤️
+</button>
+
+<p id="wrong" class="mt-5 text-red-300 hidden">
+Wrong Password 🥺
+</p>
+
 </div>
+
 </section>
 
 <!-- SCREEN 3 -->
+
 <section class="screen" id="s3">
+
 <div class="glass">
-<h1 class="title">I'm Truly Sorry ❤️</h1>
-<img class="img" src="img-5.jpg">
-<p class="text">I know I hurt you, and I’m truly sorry for my actions. I hope you understand me. You didn’t deserve that. I never wanted to make you feel upset or distant from me. Please forgive me if you can. I'd love to look forward.</p>
-<button class="btn" onclick="nextPage('s3','s4')">Continue 💔</button>
+
+<h1 class="title">
+I'm Truly Sorry ❤️
+</h1>
+
+<img class="img"
+src="img-5.jpg">
+
+<p class="text">
+
+I know I hurt you, and I’m truly sorry for my actions.
+I hope you understand me.
+You didn’t deserve that.
+I never wanted to make you feel upset or distant from me.
+Please forgive me if you can.
+I'd love to look forward.
+
+</p>
+
+<button class="btn" onclick="nextPage('s3','s4')">
+Continue 💔
+</button>
+
 </div>
+
 </section>
 
 <!-- SCREEN 4 -->
+
 <section class="screen" id="s4">
+
 <div class="glass">
-<h1 class="title">I Miss Us 🥺</h1>
-<img class="img" src="img-3.jpg">
-<p class="text">I’ve been thinking about everything, and I genuinely regret my mistakes. I miss the way things were between us. I’m sorry for hurting you and for the pain I caused. If you’re willing, I’d really like a chance to make things right again.</p>
-<button class="btn" onclick="nextPage('s4','s5')">Memories 📸</button>
+
+<h1 class="title">
+I Miss Us 🥺
+</h1>
+
+<img class="img"
+src="img-3.jpg">
+
+<p class="text">
+
+I’ve been thinking about everything,
+and I genuinely regret my mistakes.
+I miss the way things were between us.
+I’m sorry for hurting you and for the pain I caused.
+If you’re willing,
+I’d really like a chance to make things right again.
+
+</p>
+
+<button class="btn" onclick="nextPage('s4','s5')">
+Memories 📸
+</button>
+
 </div>
+
 </section>
 
 <!-- SCREEN 5 -->
+
 <section class="screen" id="s5">
+
 <div class="glass">
-<h1 class="title">Our Beautiful Memories 📸</h1>
-<p class="text">Every picture reminds me of moments I never wanted to lose 💔</p>
+
+<h1 class="title">
+Our Beautiful Memories 📸
+</h1>
+
+<p class="text">
+Every picture reminds me of moments I never wanted to lose 💔
+</p>
+
 <div class="slider">
+
 <div class="slides">
+
 <img src="img-2.jpg">
+
 <img src="img-3.jpg">
+
 <img src="img-4.jpg">
+
 <img src="img-5.jpg">
+
 <img src="img-1.jpg">
+
 </div>
+
 </div>
+
 <div class="memory-grid">
-<div class="memory-card"><span class="emoji">💔</span><h2>Late Night Talks</h2><p>I still miss the nights where everything felt peaceful with you.</p></div>
-<div class="memory-card"><span class="emoji">🥺</span><h2>Your Smile</h2><p>Your smile used to make even my worst days feel beautiful.</p></div>
-<div class="memory-card"><span class="emoji">🌧️</span><h2>The Distance</h2><p>The silence between us hurts more than words can explain.</p></div>
+
+<div class="memory-card">
+
+<span class="emoji">
+💔
+</span>
+
+<h2>
+Late Night Talks
+</h2>
+
+<p>
+I still miss the nights where everything felt peaceful with you.
+</p>
+
 </div>
+
+<div class="memory-card">
+
+<span class="emoji">
+🥺
+</span>
+
+<h2>
+Your Smile
+</h2>
+
+<p>
+Your smile used to make even my worst days feel beautiful.
+</p>
+
+</div>
+
+<div class="memory-card">
+
+<span class="emoji">
+🌧️
+</span>
+
+<h2>
+The Distance
+</h2>
+
+<p>
+The silence between us hurts more than words can explain.
+</p>
+
+</div>
+
+</div>
+
 <div class="mini-video">
-<video autoplay muted loop playsinline>
+
+<video autoplay muted loop>
+
 <source src="vdo-1.mp4" type="video/mp4">
+
 </video>
-<div class="video-overlay"><h2>I Wish Things Were Different 💔</h2></div>
+
+<div class="video-overlay">
+
+<h2>
+I Wish Things Were Different 💔
+</h2>
+
 </div>
-<button class="btn" onclick="nextPage('s5','s6')">Watch This 🎥</button>
+
 </div>
+
+<button class="btn" onclick="nextPage('s5','s6')">
+Watch This 🎥
+</button>
+
+</div>
+
 </section>
 
 <!-- SCREEN 6 -->
+
 <section class="screen" id="s6">
+
 <div class="glass">
-<h1 class="title">Please Watch This 🎥</h1>
-<video controls autoplay loop playsinline>
+
+<h1 class="title">
+Please Watch This 🎥
+</h1>
+
+<video controls autoplay loop>
 <source src="vdo-2.mp4" type="video/mp4" width="200" hight="50">
 </video>
-<p class="text">Every memory with you still means everything to me ❤️</p>
-<button class="btn" onclick="nextPage('s6','s7')">Read More 💌</button>
+
+<p class="text">
+Every memory with you still means everything to me ❤️
+</p>
+
+<button class="btn" onclick="nextPage('s6','s7')">
+Read More 💌
+</button>
+
 </div>
+
 </section>
 
 <!-- SCREEN 7 -->
+
 <section class="screen" id="s7">
+
 <div class="glass">
-<h1 class="title">Please Read This ❤️</h1>
-<p class="text">I know I made mistakes, and I truly want to apologize from the bottom of my heart.<br><br>Lately, I’ve been thinking a lot about everything that happened, and I realize how much my actions hurt you.<br><br>That was never my intention, but I understand that intentions don’t erase pain.<br><br>You mean so much to me, and seeing distance between us honestly hurts more than I can explain.<br><br>I miss our conversations, the comfort we had, and the way you used to smile around me.<br><br>I wish I could go back and handle things differently, but since I can’t change the past, all I can do is admit where I was wrong and sincerely ask for your forgiveness.</p>
-<button class="btn" onclick="nextPage('s7','s8')">Last Message ❤️</button>
+
+<h1 class="title">
+Please Read This ❤️
+</h1>
+
+<p class="text">
+
+I know I made mistakes,
+and I truly want to apologize from the bottom of my heart.
+
+<br><br>
+
+Lately, I’ve been thinking a lot about everything that happened,
+and I realize how much my actions hurt you.
+
+<br><br>
+
+That was never my intention,
+but I understand that intentions don’t erase pain.
+
+<br><br>
+
+You mean so much to me,
+and seeing distance between us honestly hurts more than I can explain.
+
+<br><br>
+
+I miss our conversations,
+the comfort we had,
+and the way you used to smile around me.
+
+<br><br>
+
+I wish I could go back and handle things differently,
+but since I can’t change the past,
+all I can do is admit where I was wrong and sincerely ask for your forgiveness.
+
+</p>
+
+<button class="btn" onclick="nextPage('s7','s8')">
+Last Message ❤️
+</button>
+
 </div>
+
 </section>
 
 <!-- SCREEN 8 -->
+
 <section class="screen" id="s8">
+
 <div class="glass">
-<h1 class="title">Please Forgive Me 💔</h1>
-<img class="img" src="img-1.jpg">
-<p class="text">Please know that my apology is genuine. I never wanted to lose someone as special as you.<br><br>No matter what happens, I’m grateful for every moment we shared.<br><br>And if you ever decide to give me another chance, I promise I’ll try my best to do better and never take your feelings for granted again ❤️</p>
+
+<h1 class="title">
+Please Forgive Me 💔
+</h1>
+
+<img class="img"
+src="img-1.jpg">
+
+<p class="text">
+
+Please know that my apology is genuine.
+I never wanted to lose someone as special as you.
+
+<br><br>
+
+No matter what happens,
+I’m grateful for every moment we shared.
+
+<br><br>
+
+And if you ever decide to give me another chance,
+I promise I’ll try my best to do better
+and never take your feelings for granted again ❤️
+
+</p>
+
 </div>
+
 </section>
 
 <script>
+
 /* PAGE TRANSITION */
+
 function nextPage(current,next){
+
 const currentPage=document.getElementById(current);
+
 const nextPage=document.getElementById(next);
-currentPage.style.transform='translateX(-120px) scale(0.85) rotateY(-20deg)';
+
+currentPage.style.transform=
+'translateX(-120px) scale(0.85) rotateY(-20deg)';
+
 currentPage.style.opacity='0';
+
 setTimeout(()=>{
+
 currentPage.classList.remove('active');
+
 nextPage.classList.add('active');
+
 currentPage.style.transform='';
 currentPage.style.opacity='';
+
 },800);
+
 }
 
 /* PASSWORD */
+
 function checkPass(){
+
 const pass=document.getElementById('pass').value;
+
 if(pass==="6756"){
+
 nextPage('s2','s3');
+
 createHearts();
+
 }else{
+
 document.getElementById('wrong').classList.remove('hidden');
+
 }
+
 }
 
 /* HEARTS */
+
 function createHearts(){
-const emojis=['💔','🥀','😭','❤️','🥺','💖','😔','🌧️'];
+
+const emojis=[
+'💔',
+'🥀',
+'😭',
+'❤️',
+'🥺',
+'💖',
+'😔',
+'🌧️'
+];
+
 setInterval(()=>{
+
 const heart=document.createElement('div');
+
 heart.classList.add('heart');
-heart.innerHTML=emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
 heart.style.left=Math.random()*100+'vw';
-heart.style.animationDuration=(Math.random()*4+4)+'s';
-heart.style.fontSize=(Math.random()*25+20)+'px';
+
+heart.style.animationDuration=
+(Math.random()*4+4)+'s';
+
+heart.style.fontSize=
+(Math.random()*25+20)+'px';
+
 document.body.appendChild(heart);
-setTimeout(()=>{ heart.remove(); },8000);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
 },350);
+
 }
 
 /* PARTICLES */
+
 function createParticles(){
-const particles=['💔','🥀','😭','🖤','🌧️','😔'];
+
+const particles=[
+'💔',
+'🥀',
+'😭',
+'🖤',
+'🌧️',
+'😔'
+];
+
 setInterval(()=>{
+
 const particle=document.createElement('div');
+
 particle.classList.add('particle');
-particle.innerHTML=particles[Math.floor(Math.random()*particles.length)];
+
+particle.innerHTML=
+particles[Math.floor(Math.random()*particles.length)];
+
 particle.style.left=Math.random()*100+'vw';
-particle.style.fontSize=(Math.random()*25+15)+'px';
-particle.style.animationDuration=(Math.random()*6+5)+'s';
+
+particle.style.fontSize=
+(Math.random()*25+15)+'px';
+
+particle.style.animationDuration=
+(Math.random()*6+5)+'s';
+
 document.body.appendChild(particle);
-setTimeout(()=>{ particle.remove(); },11000);
+
+setTimeout(()=>{
+particle.remove();
+},11000);
+
 },500);
+
 }
+
 createParticles();
 
-// ----- MOBILE MUSIC FIX (does not change any design or function) -----
-(function() {
-  const audio = document.getElementById('bgMusic');
-  if (!audio) return;
-  // If autoplay fails (always on mobile), start music on first user tap anywhere
-  let musicStarted = false;
-  audio.play().catch(() => {
-    const startMusic = () => {
-      if (!musicStarted) {
-        audio.play().then(() => musicStarted = true).catch(()=>{});
-        document.removeEventListener('touchstart', startMusic);
-        document.removeEventListener('click', startMusic);
-      }
-    };
-    document.addEventListener('touchstart', startMusic, { once: true });
-    document.addEventListener('click', startMusic, { once: true });
-  });
-})();
 </script>
+
 </body>
 </html>
