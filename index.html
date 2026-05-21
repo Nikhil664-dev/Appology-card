@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forgive Me ❤️</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+overflow:hidden;
+background:#050505;
+color:white;
+}
+
+/* BACKGROUND VIDEO */
+
+.bg-video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+z-index:-2;
+filter:brightness(0.42);
+animation:cinematic 8s infinite alternate;
+}
+
+@keyframes cinematic{
+
+0%{
+filter:brightness(0.38) contrast(1);
+}
+
+100%{
+filter:brightness(0.55) contrast(1.15);
+}
+
+}
+
+/* OVERLAY */
+
+.overlay{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:
+linear-gradient(
+to bottom,
+rgba(0,0,0,0.88),
+rgba(15,15,15,0.82),
+rgba(25,25,25,0.94)
+);
+z-index:-1;
+}
+
+/* SCREENS */
+
+.screen{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:25px;
+text-align:center;
+opacity:0;
+pointer-events:none;
+
+transform:
+translateX(120px)
+scale(0.92)
+rotateY(25deg);
+
+transition:
+opacity 1s ease,
+transform 1s ease;
+
+perspective:1200px;
+overflow-y:auto;
+}
+
+.screen.active{
+opacity:1;
+pointer-events:auto;
+
+transform:
+translateX(0)
+scale(1)
+rotateY(0deg);
+
+animation:fadeMagic 1.2s ease;
+}
+
+/* PAGE ANIMATION */
+
+@keyframes fadeMagic{
+
+0%{
+opacity:0;
+transform:
+translateY(80px)
+scale(0.85)
+rotateX(15deg);
+filter:blur(15px);
+}
+
+100%{
+opacity:1;
+transform:
+translateY(0)
+scale(1)
+rotateX(0deg);
+filter:blur(0);
+}
+
+}
+
+/* GLASS CARD */
+
+.glass{
+background:rgba(20,20,20,0.58);
+backdrop-filter:blur(18px);
+padding:45px;
+border-radius:40px;
+max-width:950px;
+width:95%;
+border:1px solid rgba(255,255,255,0.08);
+
+box-shadow:
+0 0 30px rgba(255,0,80,0.12),
+0 0 60px rgba(255,255,255,0.03);
+
+animation:glassFloat 6s ease-in-out infinite;
+}
+
+@keyframes glassFloat{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-8px);
+}
+
+}
+
+/* TITLE */
+
+.title{
+font-size:6rem;
+font-family:'Great Vibes',cursive;
+color:#ffd6e7;
+
+text-shadow:
+0 0 10px rgba(255,192,203,0.5),
+0 0 30px rgba(255,77,109,0.2);
+
+animation:
+float 4s ease-in-out infinite,
+glow 3s infinite alternate;
+}
+
+@keyframes float{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+@keyframes glow{
+
+0%{
+text-shadow:
+0 0 10px rgba(255,192,203,0.5),
+0 0 20px rgba(255,77,109,0.25);
+}
+
+100%{
+text-shadow:
+0 0 20px rgba(255,192,203,0.9),
+0 0 40px rgba(255,77,109,0.45);
+}
+
+}
+
+/* TEXT */
+
+.text{
+margin-top:25px;
+font-size:1.2rem;
+line-height:2.2;
+color:#f3d6df;
+}
+
+/* TYPEWRITER */
+
+.typing{
+overflow:hidden;
+white-space:nowrap;
+border-right:3px solid #ff80ab;
+width:0;
+
+animation:
+typing 5s steps(40,end) forwards,
+blink 0.7s infinite;
+}
+
+@keyframes typing{
+
+from{
+width:0;
+}
+
+to{
+width:100%;
+}
+
+}
+
+@keyframes blink{
+
+50%{
+border-color:transparent;
+}
+
+}
+
+/* BUTTON */
+
+.btn{
+margin-top:35px;
+padding:18px 40px;
+border:none;
+border-radius:50px;
+
+background:
+linear-gradient(to right,#7a2036,#c44569);
+
+color:white;
+font-size:20px;
+font-weight:bold;
+cursor:pointer;
+transition:0.4s;
+
+box-shadow:
+0 0 25px rgba(196,69,105,0.35);
+
+position:relative;
+overflow:hidden;
+}
+
+.btn:hover{
+transform:scale(1.08);
+
+background:
+linear-gradient(to right,#a4133c,#ff4d6d);
+}
+
+.btn::before{
+
+content:'';
+position:absolute;
+top:0;
+left:-120%;
+width:100%;
+height:100%;
+
+background:rgba(255,255,255,0.2);
+
+transform:skewX(-30deg);
+transition:0.8s;
+
+}
+
+.btn:hover::before{
+left:120%;
+}
+
+/* IMAGES */
+
+.img{
+width:100%;
+height:320px;
+object-fit:cover;
+border-radius:30px;
+margin-top:25px;
+
+filter:brightness(0.82);
+
+box-shadow:
+0 0 30px rgba(255,255,255,0.05);
+
+animation:imageZoom 8s infinite alternate;
+}
+
+@keyframes imageZoom{
+
+0%{
+transform:scale(1);
+}
+
+100%{
+transform:scale(1.05);
+}
+
+}
+
+/* INPUT */
+
+input{
+width:100%;
+padding:18px;
+border:none;
+outline:none;
+border-radius:20px;
+margin-top:25px;
+
+background:
+rgba(255,255,255,0.08);
+
+color:white;
+font-size:18px;
+
+border:
+1px solid rgba(255,255,255,0.08);
+}
+
+/* HEARTS */
+
+.heart{
+position:fixed;
+bottom:-20px;
+font-size:30px;
+animation:hearts linear infinite;
+pointer-events:none;
+z-index:9999;
+opacity:0.85;
+}
+
+@keyframes hearts{
+
+0%{
+transform:
+translateY(0)
+scale(1);
+
+opacity:1;
+}
+
+100%{
+transform:
+translateY(-120vh)
+scale(2);
+
+opacity:0;
+}
+
+}
+
+/* PARTICLES */
+
+.particle{
+position:fixed;
+top:-20px;
+color:white;
+opacity:0.18;
+pointer-events:none;
+animation:fall linear infinite;
+z-index:9999;
+}
+
+@keyframes fall{
+
+0%{
+transform:
+translateY(-20px)
+rotate(0deg);
+
+opacity:0;
+}
+
+10%{
+opacity:0.25;
+}
+
+100%{
+transform:
+translateY(110vh)
+rotate(360deg);
+
+opacity:0;
+}
+
+}
+
+/* MEMORY SECTION */
+
+.slider{
+width:100%;
+overflow:hidden;
+margin-top:35px;
+border-radius:30px;
+position:relative;
+box-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+.slides{
+display:flex;
+width:max-content;
+animation:slide 25s linear infinite;
+}
+
+.slides img{
+width:320px;
+height:420px;
+object-fit:cover;
+margin-right:20px;
+border-radius:25px;
+filter:brightness(0.82);
+transition:0.5s;
+}
+
+.slides img:hover{
+transform:scale(1.04);
+filter:brightness(1);
+}
+
+@keyframes slide{
+
+0%{
+transform:translateX(0);
+}
+
+100%{
+transform:translateX(-50%);
+}
+
+}
+
+/* MEMORY GRID */
+
+.memory-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin-top:40px;
+}
+
+/* MEMORY CARD */
+
+.memory-card{
+background:rgba(255,255,255,0.06);
+padding:30px;
+border-radius:30px;
+backdrop-filter:blur(10px);
+transition:0.5s;
+border:1px solid rgba(255,255,255,0.06);
+position:relative;
+overflow:hidden;
+}
+
+.memory-card:hover{
+transform:
+translateY(-10px)
+scale(1.03);
+
+background:rgba(255,255,255,0.1);
+}
+
+.memory-card::before{
+content:'';
+position:absolute;
+top:-100%;
+left:-100%;
+width:220%;
+height:220%;
+background:
+linear-gradient(
+45deg,
+transparent,
+rgba(255,255,255,0.08),
+transparent
+);
+
+transform:rotate(25deg);
+
+animation:shine 5s linear infinite;
+}
+
+@keyframes shine{
+
+100%{
+top:100%;
+left:100%;
+}
+
+}
+
+.memory-card .emoji{
+font-size:3rem;
+display:block;
+margin-bottom:15px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+
+0%,100%{
+transform:translateY(0);
+}
+
+50%{
+transform:translateY(-10px);
+}
+
+}
+
+.memory-card h2{
+font-size:1.5rem;
+margin-bottom:15px;
+color:#ffd6e7;
+}
+
+.memory-card p{
+color:#f5d6df;
+line-height:1.8;
+}
+
+/* MINI VIDEO */
+
+.mini-video{
+margin-top:45px;
+position:relative;
+border-radius:35px;
+overflow:hidden;
+box-shadow:0 0 40px rgba(255,255,255,0.08);
+}
+
+.mini-video video{
+width:100%;
+height:420px;
+object-fit:cover;
+filter:brightness(0.65);
+transition:1s;
+}
+
+.mini-video:hover video{
+transform:scale(1.05);
+filter:brightness(0.82);
+}
+
+/* VIDEO OVERLAY */
+
+.video-overlay{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,0.18);
+}
+
+.video-overlay h2{
+font-size:3rem;
+font-family:'Great Vibes',cursive;
+color:white;
+text-shadow:0 0 25px rgba(255,255,255,0.8);
+animation:glowText 3s infinite alternate;
+}
+
+@keyframes glowText{
+
+0%{
+opacity:0.7;
+transform:scale(1);
+}
+
+100%{
+opacity:1;
+transform:scale(1.08);
+}
+
+}
+
+/* VIDEO */
+
+video{
+width:100%;
+border-radius:30px;
+margin-top:25px;
+}
+
+/* BROKEN HEART */
+
+body::after{
+
+content:'💔';
+
+position:fixed;
+bottom:20px;
+right:20px;
+
+font-size:60px;
+opacity:0.12;
+
+animation:pulse 3s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+transform:scale(1);
+opacity:0.1;
+}
+
+50%{
+transform:scale(1.15);
+opacity:0.25;
+}
+
+100%{
+transform:scale(1);
+opacity:0.1;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND VIDEO -->
+
+<video autoplay muted loop class="bg-video">
+<source src="https://cdn.coverr.co/videos/coverr-young-couple-hugging-on-the-beach-1571560523888?download=1080p" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- MUSIC -->
+
+<audio autoplay loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=sad-lofi-110242.mp3" type="audio/mp3">
+</audio>
+
+<!-- SCREEN 1 -->
+
+<section class="screen active" id="s1">
+
+<div class="glass">
+
+<h1 class="title">
+Hey You ❤️
+</h1>
+
+<p class="text typing">
+I made something special for you...
+Please read everything till the end 🥺
+</p>
+
+<button class="btn" onclick="nextPage('s1','s2')">
+Open 💌
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 2 -->
+
+<section class="screen" id="s2">
+
+<div class="glass">
+
+<h1 class="title">
+Enter Password 🔐
+</h1>
+
+<p class="text">
+Only someone special knows this password ❤️
+</p>
+
+<input type="password" id="pass" placeholder="Enter Password">
+
+<button class="btn" onclick="checkPass()">
+Unlock ❤️
+</button>
+
+<p id="wrong" class="mt-5 text-red-300 hidden">
+Wrong Password 🥺
+</p>
+
+</div>
+
+</section>
+
+<!-- SCREEN 3 -->
+
+<section class="screen" id="s3">
+
+<div class="glass">
+
+<h1 class="title">
+I'm Truly Sorry ❤️
+</h1>
+
+<img class="img"
+src="img-5.jpg">
+
+<p class="text">
+
+I know I hurt you, and I’m truly sorry for my actions.
+I hope you understand me.
+You didn’t deserve that.
+I never wanted to make you feel upset or distant from me.
+Please forgive me if you can.
+I'd love to look forward.
+
+</p>
+
+<button class="btn" onclick="nextPage('s3','s4')">
+Continue 💔
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 4 -->
+
+<section class="screen" id="s4">
+
+<div class="glass">
+
+<h1 class="title">
+I Miss Us 🥺
+</h1>
+
+<img class="img"
+src="img-3.jpg">
+
+<p class="text">
+
+I’ve been thinking about everything,
+and I genuinely regret my mistakes.
+I miss the way things were between us.
+I’m sorry for hurting you and for the pain I caused.
+If you’re willing,
+I’d really like a chance to make things right again.
+
+</p>
+
+<button class="btn" onclick="nextPage('s4','s5')">
+Memories 📸
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 5 -->
+
+<section class="screen" id="s5">
+
+<div class="glass">
+
+<h1 class="title">
+Our Beautiful Memories 📸
+</h1>
+
+<p class="text">
+Every picture reminds me of moments I never wanted to lose 💔
+</p>
+
+<div class="slider">
+
+<div class="slides">
+
+<img src="img-2.jpg">
+
+<img src="img-3.jpg">
+
+<img src="img-4.jpg">
+
+<img src="img-5.jpg">
+
+<img src="img-1.jpg">
+
+</div>
+
+</div>
+
+<div class="memory-grid">
+
+<div class="memory-card">
+
+<span class="emoji">
+💔
+</span>
+
+<h2>
+Late Night Talks
+</h2>
+
+<p>
+I still miss the nights where everything felt peaceful with you.
+</p>
+
+</div>
+
+<div class="memory-card">
+
+<span class="emoji">
+🥺
+</span>
+
+<h2>
+Your Smile
+</h2>
+
+<p>
+Your smile used to make even my worst days feel beautiful.
+</p>
+
+</div>
+
+<div class="memory-card">
+
+<span class="emoji">
+🌧️
+</span>
+
+<h2>
+The Distance
+</h2>
+
+<p>
+The silence between us hurts more than words can explain.
+</p>
+
+</div>
+
+</div>
+
+<div class="mini-video">
+
+<video autoplay muted loop>
+
+<source src="vdo-1.mp4" type="video/mp4">
+
+</video>
+
+<div class="video-overlay">
+
+<h2>
+I Wish Things Were Different 💔
+</h2>
+
+</div>
+
+</div>
+
+<button class="btn" onclick="nextPage('s5','s6')">
+Watch This 🎥
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 6 -->
+
+<section class="screen" id="s6">
+
+<div class="glass">
+
+<h1 class="title">
+Please Watch This 🎥
+</h1>
+
+<video controls autoplay loop>
+<source src="vdo-2.mp4" type="video/mp4" width="200" hight="50">
+</video>
+
+<p class="text">
+Every memory with you still means everything to me ❤️
+</p>
+
+<button class="btn" onclick="nextPage('s6','s7')">
+Read More 💌
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 7 -->
+
+<section class="screen" id="s7">
+
+<div class="glass">
+
+<h1 class="title">
+Please Read This ❤️
+</h1>
+
+<p class="text">
+
+I know I made mistakes,
+and I truly want to apologize from the bottom of my heart.
+
+<br><br>
+
+Lately, I’ve been thinking a lot about everything that happened,
+and I realize how much my actions hurt you.
+
+<br><br>
+
+That was never my intention,
+but I understand that intentions don’t erase pain.
+
+<br><br>
+
+You mean so much to me,
+and seeing distance between us honestly hurts more than I can explain.
+
+<br><br>
+
+I miss our conversations,
+the comfort we had,
+and the way you used to smile around me.
+
+<br><br>
+
+I wish I could go back and handle things differently,
+but since I can’t change the past,
+all I can do is admit where I was wrong and sincerely ask for your forgiveness.
+
+</p>
+
+<button class="btn" onclick="nextPage('s7','s8')">
+Last Message ❤️
+</button>
+
+</div>
+
+</section>
+
+<!-- SCREEN 8 -->
+
+<section class="screen" id="s8">
+
+<div class="glass">
+
+<h1 class="title">
+Please Forgive Me 💔
+</h1>
+
+<img class="img"
+src="img-1.jpg">
+
+<p class="text">
+
+Please know that my apology is genuine.
+I never wanted to lose someone as special as you.
+
+<br><br>
+
+No matter what happens,
+I’m grateful for every moment we shared.
+
+<br><br>
+
+And if you ever decide to give me another chance,
+I promise I’ll try my best to do better
+and never take your feelings for granted again ❤️
+
+</p>
+
+</div>
+
+</section>
+
+<script>
+
+/* PAGE TRANSITION */
+
+function nextPage(current,next){
+
+const currentPage=document.getElementById(current);
+
+const nextPage=document.getElementById(next);
+
+currentPage.style.transform=
+'translateX(-120px) scale(0.85) rotateY(-20deg)';
+
+currentPage.style.opacity='0';
+
+setTimeout(()=>{
+
+currentPage.classList.remove('active');
+
+nextPage.classList.add('active');
+
+currentPage.style.transform='';
+currentPage.style.opacity='';
+
+},800);
+
+}
+
+/* PASSWORD */
+
+function checkPass(){
+
+const pass=document.getElementById('pass').value;
+
+if(pass==="6756"){
+
+nextPage('s2','s3');
+
+createHearts();
+
+}else{
+
+document.getElementById('wrong').classList.remove('hidden');
+
+}
+
+}
+
+/* HEARTS */
+
+function createHearts(){
+
+const emojis=[
+'💔',
+'🥀',
+'😭',
+'❤️',
+'🥺',
+'💖',
+'😔',
+'🌧️'
+];
+
+setInterval(()=>{
+
+const heart=document.createElement('div');
+
+heart.classList.add('heart');
+
+heart.innerHTML=
+emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.animationDuration=
+(Math.random()*4+4)+'s';
+
+heart.style.fontSize=
+(Math.random()*25+20)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},350);
+
+}
+
+/* PARTICLES */
+
+function createParticles(){
+
+const particles=[
+'💔',
+'🥀',
+'😭',
+'🖤',
+'🌧️',
+'😔'
+];
+
+setInterval(()=>{
+
+const particle=document.createElement('div');
+
+particle.classList.add('particle');
+
+particle.innerHTML=
+particles[Math.floor(Math.random()*particles.length)];
+
+particle.style.left=Math.random()*100+'vw';
+
+particle.style.fontSize=
+(Math.random()*25+15)+'px';
+
+particle.style.animationDuration=
+(Math.random()*6+5)+'s';
+
+document.body.appendChild(particle);
+
+setTimeout(()=>{
+particle.remove();
+},11000);
+
+},500);
+
+}
+
+createParticles();
+
+</script>
+
+</body>
+</html>
